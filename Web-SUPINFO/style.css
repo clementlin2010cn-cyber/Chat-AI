@@ -1,0 +1,400 @@
+/* style.css */
+:root {
+    --bg-color-page: linear-gradient(135deg, #EAF4FF, #D6E8FF) ;
+    --text-color-main: #333333;
+    --header-bg: #333;
+    --header-text: #ffffff;
+    --footer-bg: #333;
+    --footer-text: #aaaaaa;
+
+    --chat-container-bg: #6495ED;
+    --chat-container-border: 1px solid #dddddd;
+    --chat-container-shadow:  0 0 10px rgba(0, 0, 0, 0.1);
+
+    --chat-messages-bg: #ffffff;
+    --chat-messages-border: #eeeeee;
+
+    --user-message-bg: #007bff;
+    --user-message-text: #ffffff;
+    --ai-message-bg: #e9e9eb;
+    --ai-message-text: #333333;
+
+    --input-bg: #ffffff;
+    --input-border: #cccccc;
+    --input-text: #333333;
+    --input-placeholder-text: #999999;
+    
+    --button-send-bg: #00ff62;
+    --button-send-text: #ffffff;
+    --button-send-hover-bg: #074b02;
+
+    --button-footer-bg: #3b99eb;
+    --button-footer-text: #ffffff;
+    --button-footer-hover-bg: #5a6268;
+    
+    --loader-text-color: #777777;
+    --spinner-active-color: #007bff;
+
+    --reset-button-bg: #0f8b8d;
+    --reset-button-text: #ffffff
+    ; /* Réutilise une autre variable */
+}
+html[data-theme="dark"] {
+    --bg-color-page: #22272e;
+    --text-color-main: #c9d1d9;
+    --header-bg: #1c2128;
+    --header-text: #c9d1d9;
+    --footer-bg: #1c2128;
+    --footer-text: #768390;
+
+    --chat-container-bg: #2d333b;
+    --chat-container-border: #444c56;
+    --chat-container-shadow: rgba(0, 0, 0, 0.3);
+
+    --chat-messages-bg: #2d333b;
+    --chat-messages-border: #444c56;
+
+    --user-message-bg: #238636;
+    --user-message-text: #ffffff;
+    --ai-message-bg: #373e47;
+    --ai-message-text: #c9d1d9;
+
+    --input-bg: #22272e;
+    --input-border: #444c56;
+    --input-text: #c9d1d9;
+    --input-placeholder-text: #768390;
+
+    --button-send-bg: #238636;
+    --button-send-text: #ffffff;
+    --button-send-hover-bg: #2ea043;
+
+    --button-footer-bg: #373e47;
+    --button-footer-text: #c9d1d9;
+    --button-footer-hover-bg: #444c56;
+
+    --loader-text-color: #768390;
+    --spinner-active-color: var(--button-send-bg);
+
+    --reset-button-bg: #054748;
+    --reset-button-text: #ffffff
+}
+html {
+    box-sizing: border-box;
+}
+*,
+*:before,
+*:after {
+/* Cible tous les éléments, ainsi que les pseudo-éléments ::before et ::after */
+    box-sizing: inherit; /* Fait hériter tous les éléments du box-sizing de leur
+parent (donc de html) */
+}
+
+/* ... reste de vos styles ... */
+body {
+font-family: Arial, sans-serif;
+/* ... */
+}
+body {
+    font-family: "Times New Roman", Times,serif;
+    background: var(--bg-color-page);
+    color: var(--text-color-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+.chat-container {
+    width: 80%; /* Prend 80% de la largeur du parent */
+    max-width: 700px; /* Mais pas plus de 700px */
+    margin: 30px auto; /* Centre horizontalement et espace verticalement */
+    background-color: var(--chat-container-bg); /* Fond blanc pour le conteneur */
+    padding: 20px; /* Espace interne de 20px */
+    border: var(--chat-container-border); /* Bordure fine et claire */
+    box-shadow: var(--chat-container-shadow); /* Une ombre légère */
+    border-radius: 8px ; /* Coins légèrement arrondis */
+}
+#chat-form {
+    display: flex; /* Rend le conteneur flexible */ 
+    margin-top: 20px; /* Espace au-dessus de la zone de saisie */
+}
+#user-input {
+    flex-grow: 1; /* Prend l'espace disponible */
+    padding: 10px; /* Espace interne */
+    border: var(--input-border); /* Bordure simple */
+    border-radius: var(--input-border); /* Coins légèrement arrondis */
+    margin-right: 10px; /* Espace à droite pour le bouton */
+    font-size: 16px; /* Taille de police */
+    transition: border-color 0.3s ease;
+}
+#user-input:focus {
+    border-color: #007bff; /* Utilisez votre couleur d'accentuation */
+    outline: none;
+}
+.bouton {
+    background-color: var(--button-send-bg); /* Couleur bleue vive */
+    color: var(--button-send-text); /* Texte blanc */
+    border: none; /* Pas de bordure */
+    padding: 10px 15px; /* Espace interne */
+    border-radius: 4px; /* Coins arrondis */
+    cursor: pointer; /* Indique que le bouton est cliquable */
+    font-size: 16px; /* Taille de police */
+} 
+.bouton:hover {
+    background-color: var(--button-footer-bg); /* Un bleu plus foncé au survol */
+}
+#chat-messages {
+    /* Pour l'instant, on ne met pas de hauteur fixe, elle grandira avec le contenu */
+    /* On ajoutera overflow-y: auto; et une height au Jour 3 pour le scroll */
+    padding: 10px; /* Un peu d'espace autour des messages, à l'intérieur de cette zone */
+    height: 400px; /* Hauteur fixe. Ajustez selon votre design. */
+    /* Vous pourriez aussi utiliser max-height: 60vh; (60% de la hauteur du
+    viewport) */
+    overflow-y: auto; /* Affiche la scrollbar verticale SI le contenu dépasse la
+    hauteur */
+    border: 1px solid var(--chat-messages-border, #eee); /* Ajout d'une bordure
+    si ce n'est pas déjà fait */
+    margin-bottom: 15px; /* Espace avant la zone de saisie */
+    border-radius: 16px;
+    background-color: var(--chat-messages-bg, #cee0f9);
+    /* background-color: #fafafa; */ /* Optionnel: un fond légèrement différent pour cette zone */
+}
+#chat-messages::-webkit-scrollbar {
+    width: 10px; /* Largeur de la scrollbar */
+}
+#chat-messages::-webkit-scrollbar-track {
+    background: var(
+        --bg-color-page,
+        #f1f1f1
+    ); /* Couleur de fond de la "piste" de la scrollbar */
+    border-radius: 10px; /* Coins arrondis pour la piste */
+}
+#chat-messages::-webkit-scrollbar-thumb {
+    background: #888; /* Couleur du "pouce" (la partie qu'on tire) */
+    border-radius: 10px; /* Coins arrondis pour le pouce */
+}
+#chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Couleur du pouce au survol */
+}
+
+/* Styles communs à toutes les bulles de message */
+.message {
+    padding: 12px 18px; /* Espace intérieur de la bulle (depuis Figma ou ajusté)*/
+    margin-bottom: 10px; /* Espace entre les bulles */
+    border-radius: 18px; /* Coins arrondis (depuis Figma) */
+    max-width: 75%; /* Les bulles ne prennent pas toute la largeur, pour un effet "chat" */
+    line-height: 1.5; /* Hauteur de ligne pour le texte dans la bulle */
+    animation: fadeInFromBottom 0.4s ease-out forwards;
+    font-size: 15px; /* Taille de police pour les messages (depuis Figma)
+    */
+    /* color: #votrecouleurdetexte; */ /* Couleur de texte par défaut (depuis
+    Figma) */
+    
+    clear : both; /* Important pour que les bulles ne se superposent pas si on
+    utilise float (on utilisera flex ou margin auto) */
+}
+.message p {
+/* Cible les paragraphes à l'intérieur des bulles */
+    margin: 0; /* Supprime les marges par défaut des <p> pour mieux contrôler
+l'espacement avec le padding de .message */
+}
+/* Styles spécifiques pour les messages de l'UTILISATEUR */
+.user-message {
+    background-color: /* #votrecouleuruser; */var(--user-message-bg); /* Couleur de fond pour
+user (depuis Figma
+    */ color: /* #votrecouleurtexteuser; */  var(--user-message-text); /* Couleur de texte (depuis
+Figma) */
+    margin-left: auto; /* Aligne la bulle à DROITE */
+    margin-right: 0; /* Assure qu'il n'y a pas de marge à droite qui pousserait
+*/
+    border-bottom-right-radius: 5px; /* Optionnel: pour un effet "queue" de
+bulle, un coin moins arrondi */
+}
+
+    /* Styles spécifiques pour les messages de l'IA */
+    .assistant-message {
+    background-color: /* #votrecouleuria; */ var(--ai-message-bg); /* Couleur de fond pour IA
+(depuis Figma) */
+    color: /* #votrecouleurtexteia; */ var(--ai-message-text); /* Couleur de texte (depuis
+Figma) */
+    margin-right: auto; /* Aligne la bulle à GAUCHE */
+    margin-left: 0; /* Assure qu'il n'y a pas de marge à gauche qui pousserait */
+    border-bottom-left-radius: 5px; /* Optionnel: effet "queue" de bulle */
+}
+#chat-form {
+    display: flex; /* Gardons flex pour un alignement facile */
+    align-items: center; /* Aligne verticalement l'input et le bouton s'ils ont
+des hauteurs différentes */
+    margin-top: 20px;
+    padding: 10px; /* Peut-être un padding pour cette zone aussi */
+    /* background-color: #f0f0f0; */ /* Optionnel: un fond pour cette zone */
+    /* border-top: 1px solid #eee; */ /* Optionnel: une ligne de séparation */
+}
+#user-input {
+    flex-grow: 1;
+    padding: 12px 15px; /* Plus de padding pour un meilleur confort */
+    border: 1px solid /* #votrebordureinput; */ #cccccc; /* Depuis Figma */
+    border-radius: 20px; /* Coins plus arrondis ? (Depuis Figma) */
+    font-size: 16px; /* Depuis Figma */
+    background-color: var(--input-bg); /* Depuis Figma */
+    color: var(--input-text); /* Depuis Figma */
+    margin-right: 10px;
+}
+#user-input::placeholder {
+/* Style pour le texte du placeholder */
+    color: #999999; /* Couleur du placeholder (depuis Figma ou ajusté) */
+}
+#bouton {
+    background-color: /* #votrecouleuraccent; */ #007bff; /* Depuis Figma */
+    color: /* #votrecouleurtextbouton; */ #ffffff; /* Depuis Figma */
+    border: none;
+    padding: 12px 20px; /* Ajuster pour une bonne taille */
+    border-radius: 20px; /* Assorti à l'input ? (Depuis Figma) */
+    cursor: pointer;
+    font-size: 16px; /* Depuis Figma */
+    font-weight: bold; /* Peut-être en gras ? */
+    transition: background-color 0.2s ease-out, transform 0.1s ease; /* Petits
+effets au survol/clic */
+}
+#bouton:hover {
+    background-color: /* #votrecouleuraccenthover; */ #0056b3; /* Une version
+    plus foncée/claire de votre couleur d'accent */
+}
+#bouton:active {
+    /* Quand on clique sur le bouton */
+    transform: scale(0.98); /* Léger effet d'enfoncement */
+}
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .chat-container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 85%;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    #user-input,
+    #bouton {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+}
+@media (max-width: 480px) {
+    h1 {
+        font-size: 22px;
+    }
+    .chat-container {
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .message {
+        max-width: 90%;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: 15px;
+    }
+    #chat-form {
+        flex-direction: column;
+        padding: 8px;
+    }
+    #user-input {
+        margin-right: 0;
+        margin-bottom: 8px;
+        width: 100%;
+    }
+    #bouton {
+        width: 100%;
+    }
+}
+/* Définition de l'animation d'apparition */
+@keyframes fadeInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(15px); /* Le message commence 15px plus bas */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(
+            0
+        ); /* Le message remonte à sa position normale */
+    }
+}
+.reset-button {
+    background-color: var(--reset-button-bg);
+    color: var(--reset-button-text);
+    border: 1px solid rgb(181, 254, 232);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    align-self: flex-start;
+}
+.reset-button:hover {
+    background-color: var(--reset-button-hover-bg, #f5d057);
+    transform: translateY(-1px);
+}
+.loader-hidden {
+    display: none !important; /* !important assure que cette règle prévaut */
+}
+#loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 0;
+    color: var(--loader-text-color, #000000);
+    font-style: italic;
+    font-size: 14px;
+    margin-top: 10px;
+}
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-left-color: var(--spinner-active-color, #000000);
+    border-radius: 50%; /* Pour une forme de cercle */
+    animation: spinAnimation 0.8s linear infinite; /* Animation de rotation */
+    margin-right: 10px; /* Espace entre le spinner et le texte */
+}
+@keyframes spinAnimation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+h3 {
+    color: #ffffff
+}
+h1 {
+    color: #ffffff
+}
+.footer-button {
+    background-color: var(--button-footer-bg);
+    color: var(--reset-button-text, white);
+    border: 1px solid rgb(255, 255, 255);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 15px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    align-self: flex-start;
+}
+.button-container {
+    display : flex;
+    margin: 20px auto;
+    width: 48%;
+    justify-content: space-between;
+}
